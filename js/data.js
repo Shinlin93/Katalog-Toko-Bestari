@@ -176,16 +176,30 @@ var KatalogData = (function () {
       return Promise.resolve({ produk: [], catatan: "Katalog " + toko.nama + " belum bisa dimuat. Periksa koneksi internet, atau tanyakan harga dan stok lewat WhatsApp." });
     };
     if (!toko.sheetUrl) return gagal("");
-    var kontrol = new AbortController();
-    var timer = setTimeout(function () { kontrol.abort(); }, 10000);
+    var kontrol = [];
+    var timer = setTimeout(function () { kontrol.forEach(function (k) { k.abort(); }); }, 10000);
     var ambil = function (url) {
-      return fetch(url, { signal: kontrol.signal, cache: "no-store" })
+      var k = new AbortController();
+      kontrol.push(k);
+      return fetch(url, { signal: k.signal, cache: "no-store" })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
     };
-    // Lewat salinan di server Vercel (cepat); bila gagal, langsung ke Google Sheets.
+    // Salinan di server Vercel dan Google Sheets diminta bersamaan; yang lebih dulu sampai dipakai dan yang lain dibatalkan.
+    // Biasanya server menang (di bawah 0,5 detik). Saat salinan server kedaluwarsa, Google yang menang,
+    // jadi tidak pernah lebih lambat daripada langsung ke Google Sheets.
     var lewatServer = /^https:\/\//.test(toko.sheetUrl) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
     var unduh = lewatServer
-      ? ambil("api/katalog?toko=" + encodeURIComponent(toko.id)).catch(function () { return ambil(toko.sheetUrl); })
+      ? new Promise(function (berhasil, gagalSemua) {
+          var sisa = 2, selesai = false;
+          [ "api/katalog?toko=" + encodeURIComponent(toko.id), toko.sheetUrl ].forEach(function (url, i) {
+            ambil(url).then(function (teks) {
+              if (selesai) return;
+              selesai = true;
+              kontrol.forEach(function (k, j) { if (j !== i) k.abort(); });
+              berhasil(teks);
+            }, function (e) { if (--sisa === 0 && !selesai) gagalSemua(e); });
+          });
+        })
       : ambil(toko.sheetUrl);
     return unduh
       .then(function (teks) {
