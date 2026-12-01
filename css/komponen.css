@@ -1,14 +1,10 @@
 /* Tampilan tiap komponen: header, menu, kartu produk, keranjang, footer. */
 .marka { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
-/* Logo tanpa bingkai, menyatu dengan latar putih header. Latar putih tetap ada karena gambarnya JPG berlatar putih
-   (di tema gelap logo tampil sebagai kotak putih bersudut tumpul). */
-.logo { flex: none; width: 56px; height: 56px; background: #fff; border-radius: var(--r-kartu); overflow: hidden; }
-.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 h1 { font-size: clamp(1.25rem, 4.5vw, 1.6rem); line-height: 1.15; font-weight: 700; color: var(--ink); }
-/* Nama toko di header dengan subjudul kecil di bawahnya. Nama memakai Plus Jakarta Sans ExtraBold, buatan desainer Indonesia, dipilih pemilik toko.
-   Bila font belum termuat atau gagal, tampil dengan font bawaan yang sama tebalnya. */
-#nama-toko { font-family: "Plus Jakarta Sans", var(--font); font-size: clamp(1.55rem, 6vw, 2.1rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
-.subjudul { margin-top: var(--s-1); color: var(--mute); font-size: var(--t-pelan); font-weight: 600; letter-spacing: 0.01em; }
+/* Logo tulisan "Bestari" (titik i merah) dari identitas visual toko. Tinggi huruf B sekitar 80% tinggi kolom cari
+   (48px) dan tombol keranjang (44px), supaya seimbang dengan elemen lain di header.
+   Nama toko tetap ada sebagai teks tersembunyi (#nama-toko) untuk pembaca layar dan mesin pencari. */
+.logo-teks { display: block; width: auto; height: clamp(32px, 9vw, 40px); max-width: 100%; }
 
 .tombol-tema {
   min-height: 44px;

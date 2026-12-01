@@ -47,7 +47,6 @@
 
   function isiToko() {
     $("nama-toko").textContent = cfg.namaToko;
-    if ($("subjudul")) $("subjudul").textContent = cfg.subjudul || "";
     $("f-alamat").innerHTML = T.htmlAlamat();
     var tanyaToko = cfg.waNomor ? T.linkWA("Halo, saya mau tanya produk di " + cfg.namaToko + ".") : "";
     T.isiSosmed(tanyaToko);

@@ -12,10 +12,11 @@
   /* Latar kotak toko yang sedang dipilih. */
   --tile-biru: var(--primary-soft);
   --field: #738098;
-  --primary: #1D5FD8;
-  --primary-hover: #174BB0;
+  /* Biru Bestari dari identitas visual (logo), dipakai juga untuk tombol supaya header tidak berisi dua biru. */
+  --primary: #1A47A0;
+  --primary-hover: #143A85;
   --primary-ink: #FFFFFF;
-  --primary-text: #1A54C4;
+  --primary-text: #1A47A0;
   --nav: #E4EEFF;
   /* Bingkai halaman: menu atas dan footer memakai biru tua yang sama, dengan garis merah aksen,
      supaya jelas berbeda dari header putih, hero biru terang, dan area produk abu terang. */
@@ -25,14 +26,15 @@
   --bingkai-soft: rgba(255, 255, 255, 0.10);
   --pill: #BFD4FF;
   --pill-ink: #1B2433;
-  /* Merah celemek maskot (#EE2F34), digelapkan supaya teks lolos kontras 4.5:1 di atas putih. */
-  --aksen: #C8102E;
+  /* Merah Bestari (#D7262F, titik huruf i di logo), digelapkan sedikit dengan rona yang sama supaya teks harga
+     lolos kontras 4.5:1 di atas putih (5,4:1) maupun latar abu dan biru muda (4,7:1). */
+  --aksen: #CC242D;
   --aksen-ink: #FFFFFF;
   --wa: #168F46;
   /* Hijau WhatsApp yang lebih gelap untuk tombol bertulisan putih (kontras 5,4:1). */
   --wa-teks: #137A3C;
   --overlay: rgba(10, 20, 40, 0.5);
-  --hero: #1849A9;
+  --hero: #1A47A0;
   --hero-ink: #FFFFFF;
   --hero-mute: #D3E0FF;
   --hero-chip: rgba(255, 255, 255, 0.14);

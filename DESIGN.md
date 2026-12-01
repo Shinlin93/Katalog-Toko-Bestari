@@ -6,7 +6,11 @@ Catatan arah desain website katalog. Isinya disalin dari arahan pemilik toko dan
 
 - Nama di website: **Toko Bestari**. Nama di spanduk: **Bestari Plastik**. Keduanya ditampilkan bersama, misalnya "Toko Bestari (Bestari Plastik)".
 - Dua toko: Toko Gedangan (Jl. Wirabumi No. 97, Gedangan, Sidoarjo) dan Toko Sarirogo (Ruko Citra City R-19, Sarirogo, Sidoarjo). Data toko diatur di `js/pengaturan.js` (`toko`).
-- Maskot: kelinci bercelemek merah (`aset/logo-maskot.jpg`). Dipakai sebagai logo dan pemandu di panduan belanja.
+- Logo: tulisan **Bestari** dengan titik huruf i berwarna merah, dari PDF identitas visual "Logo & Font Bestari Plastik" (font khusus Bestari Sans). Di header memakai `aset/logo-bestari-saja.png` (hanya "Bestari", tanpa PLASTIK dan tanpa subjudul), tinggi 40 px di desktop dan 32 sampai 34 px di HP, supaya tinggi huruf B sekitar 80% kolom cari. Nama "Toko Bestari" tetap ada sebagai teks tersembunyi untuk Google dan pembaca layar.
+- Ikon tab dan ikon layar HP: huruf **b.** putih dengan titik merah di kotak Biru Bestari (`aset/favicon.png`, `aset/apple-touch-icon.png`).
+- Logo untuk Google (data terstruktur): `aset/logo-bestari-google.png`. Gambar pratinjau link (`aset/og-image.jpg`) memakai logo versi putih di atas biru.
+- File logo dipotong dari gambar di PDF, bukan file vektor. Bila desainer punya SVG atau file font Bestari Sans, ganti dengan itu.
+- Maskot: kelinci bercelemek merah (`aset/logo-maskot.jpg`). **Bukan logo.** Tetap dipakai sebagai pemandu di panduan belanja, petunjuk ukuran, dan halaman kosong, supaya bagian bantuan terasa ramah.
 - Barang: plastik, kemasan, dan perabot rumah tangga. Harga diambil dari Google Sheets.
 
 ## Kepribadian
@@ -24,8 +28,8 @@ Catatan arah desain website katalog. Isinya disalin dari arahan pemilik toko dan
 | Kartu | #FFFFFF | #172033 | |
 | Teks | #1B2433 | #E6EBF3 | |
 | Teks pelan | #566174 | #A3AEC0 | Kontras lolos 4,5:1 |
-| Biru utama (tombol) | #1D5FD8 | #5B93F5 | Biru dikurangi: hanya untuk tombol aksi, hero, dan menu aktif |
-| Merah aksen | #C8102E | #FF8A80 | Diambil dari celemek maskot. Untuk harga, garis bawah judul bagian, dan jumlah di keranjang |
+| Biru utama (Biru Bestari) | #1A47A0 | #5B93F5 | Sama dengan warna logo. Untuk tombol aksi, hero, dan menu aktif. Teks putih di atasnya 8,6:1 |
+| Merah aksen (Merah Bestari) | #CC242D | #FF8A80 | Rona sama dengan titik logo #D7262F, digelapkan sedikit supaya teks harga lolos 4,5:1 di latar putih, abu, dan biru muda. Untuk harga, garis bawah judul bagian, dan jumlah di keranjang |
 | Hijau WhatsApp | #168F46 (ikon), #137A3C (tombol bertulisan) | sama | |
 | Garis kartu | #BAC4D3 | #3A4766 | |
 
@@ -37,9 +41,11 @@ Halaman dibagi menjadi empat area dengan warna berbeda supaya pembeli tidak bing
 
 Aturan: satu warna utama (biru), satu aksen (merah), dan hijau khusus untuk WhatsApp. Tidak memakai gradien dekoratif.
 
+Palet di PDF identitas: Biru Bestari #1A47A0, Merah #D7262F, Biru Pucat #F1F4FB, Navy #152039. Biru dan merah website mengikuti palet ini. Latar abu (#ECEFF5), footer (#12264D), dan teks (#1B2433) belum diubah ke Biru Pucat dan Navy.
+
 ## Huruf
 
-Teks memakai font bawaan perangkat (system-ui), jadi tampil tanpa mengunduh font dan tetap cepat di HP dengan sinyal lemah. Khusus nama "Toko Bestari" di header memakai Plus Jakarta Sans ExtraBold (pilihan pemilik toko), dan hanya huruf nama toko yang diunduh dari Google Fonts.
+Teks memakai font bawaan perangkat (system-ui), jadi tampil tanpa mengunduh font dan tetap cepat di HP dengan sinyal lemah. Judul besar di banner dan nama toko di kotak toko memakai Plus Jakarta Sans ExtraBold (pilihan pemilik toko); hanya huruf yang dipakai yang diunduh dari Google Fonts. Nama di header tidak lagi berupa teks, tapi gambar logo Bestari.
 
 ## Bentuk
 

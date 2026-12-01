@@ -29,7 +29,6 @@
      Header di atas baris menu supaya kotak saran pencarian tidak tertutup baris menu. */
   .kepala-retail { z-index: 40; }
   .kepala-retail #tombol-keranjang { display: none; }
-  .kepala-retail .logo { width: 48px; height: 48px; }
 }
 
 /* ---------- Tata letak dua kolom ---------- */
@@ -222,6 +221,11 @@
   .detail-isi:has(.jumlah-beli) > :not(.jumlah-beli):not(.detail-aksi) { grid-column: 1 / -1; }
   .detail-isi:has(.jumlah-beli) .jumlah-beli { grid-column: 1; margin-top: 0; align-self: start; }
   .detail-isi:has(.jumlah-beli) .detail-aksi { grid-column: 2; margin-top: 0; }
+  /* Tombol Tanya lewat WhatsApp selebar penuh di baris sendiri (jumlah + keranjang di atasnya),
+     supaya tidak menggantung di kolom kanan dengan ruang kosong di bawah kotak jumlah. */
+  .detail-isi:has(.jumlah-beli) .detail-aksi { display: contents; }
+  .detail-isi:has(.jumlah-beli) .detail-aksi .beli { grid-column: 2; }
+  .detail-isi:has(.jumlah-beli) .detail-aksi .tombol-wa-produk { grid-column: 1 / -1; }
 }
 
 /* Baris menu HP bergaya polos seperti EnvioStore (atas permintaan pemilik toko):
