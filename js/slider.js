@@ -15,7 +15,8 @@ var HeroSlider = (function () {
   function htmlSlideProduk(s) {
     var isi = (s.produk || []).map(function (p) {
       return '<li><button class="slide-produk-item" type="button" data-aksi="pilih-saran" data-nilai="' + esc(p.cari || p.label) + '">' +
-        '<span class="slide-produk-foto"><img src="' + esc(PENGATURAN.folderFoto + p.foto) + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="slide-produk-foto"><img src="' + esc((PENGATURAN.folderFotoKecil || PENGATURAN.folderFoto) + p.foto) + '" alt="" loading="lazy" decoding="async" ' +
+        'onerror="if(!this.dataset.asli){this.dataset.asli=1;this.src=this.src.replace(\'/foto-kecil/\',\'/foto/\')}"></span>' +
         "<b>" + esc(p.label) + "</b></button></li>";
     }).join("");
     return '<figure class="slide slide-produk"><figcaption><b>' + esc(s.judul || "") + "</b>" + (s.ket ? "<span>" + esc(s.ket) + "</span>" : "") +

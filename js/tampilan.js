@@ -257,7 +257,7 @@ var KatalogTampilan = (function () {
     $("kategori-bulat").innerHTML = teratas.map(function (n) {
       // Foto kategori: produk pertama di kategori itu yang punya foto dan masih ada stok.
       var contoh = produk.filter(function (p) { return p.kat === n && p.foto && p.status !== "habis"; })[0];
-      var gambar = contoh ? '<img src="' + esc(cfg.folderFoto + contoh.foto) + '" alt="" loading="lazy" onerror="this.remove()">' : "";
+      var gambar = contoh ? imgKecil(contoh.foto, "") : "";
       return '<li><button class="kategori-item" type="button" data-aksi="kategori" data-nilai="' + esc(n) + '">' +
         '<span class="kategori-foto" aria-hidden="true">' + gambar + "<span>" + esc(n.charAt(0)) + "</span></span>" +
         "<b>" + esc(n) + "</b><small>" + k.hitung[n] + " produk</small></button></li>";
@@ -279,9 +279,16 @@ var KatalogTampilan = (function () {
 
   function teksDiKeranjang(n) { return n ? "Di keranjang: " + n : ""; }
 
+  // Foto kecil untuk kartu dan daftar. Bila versi kecil belum dibuat, otomatis memakai foto asli; bila tidak ada sama sekali, gambarnya dihapus.
+  var GANTI_FOTO = "if(!this.dataset.asli){this.dataset.asli=1;this.src=this.src.replace('/" + (cfg.folderFotoKecil || "") + "','/" + cfg.folderFoto + "')}else this.remove()";
+  function imgKecil(nama, alt) {
+    var map = cfg.folderFotoKecil || cfg.folderFoto;
+    return '<img src="' + esc(map + nama) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" onerror="' + GANTI_FOTO + '">';
+  }
+
   function kartu(p) {
     var habis = p.status === "habis", n = K.qty(p.id), diKeranjang = teksDiKeranjang(n);
-    var foto = p.foto ? '<img src="' + esc(cfg.folderFoto + p.foto) + '" alt="' + esc(p.nama) + '" loading="lazy" onerror="this.remove()">' : "";
+    var foto = p.foto ? imgKecil(p.foto, p.nama) : "";
     var label = habis ? '<span class="label-stok habis">Stok habis</span>'
       : p.status === "sedikit" ? '<span class="label-stok sedikit">Stok sedikit</span>' : "";
     var harga = p.harga ? rupiah(p.harga) + " <small>per " + esc(p.sat) + "</small>" : "<small>Tanya harga lewat WhatsApp</small>";

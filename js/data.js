@@ -178,13 +178,21 @@ var KatalogData = (function () {
     if (!toko.sheetUrl) return gagal("");
     var kontrol = new AbortController();
     var timer = setTimeout(function () { kontrol.abort(); }, 10000);
-    return fetch(toko.sheetUrl, { signal: kontrol.signal, cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    var ambil = function (url) {
+      return fetch(url, { signal: kontrol.signal, cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+    };
+    // Lewat salinan di server Vercel (cepat); bila gagal, langsung ke Google Sheets.
+    var lewatServer = /^https:\/\//.test(toko.sheetUrl) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    var unduh = lewatServer
+      ? ambil("api/katalog?toko=" + encodeURIComponent(toko.id)).catch(function () { return ambil(toko.sheetUrl); })
+      : ambil(toko.sheetUrl);
+    return unduh
       .then(function (teks) {
         clearTimeout(timer);
         var produk = ubahKeProduk(bacaCSV(teks), toko);
         try { localStorage.setItem(kunciSimpan, teks); } catch (e) {}
-        return { produk: produk, catatan: "", terbaru: true };
+        return { produk: produk, catatan: "", terbaru: true, teks: teks };
       })
       .catch(function () {
         clearTimeout(timer);
@@ -199,6 +207,18 @@ var KatalogData = (function () {
       });
   }
 
-  return { muat: muat, cari: cari, normalisasi: normalisasi, daftarToko: daftarToko, tokoUtama: tokoUtama, cariToko: cariToko,
+  // Daftar dari kunjungan terakhir (tersimpan di browser), supaya katalog bisa langsung tampil
+  // sambil daftar terbaru diambil. Mengembalikan null bila belum ada.
+  function simpanan(toko) {
+    toko = toko || tokoAktif();
+    var kunci = toko === tokoUtama() ? "katalog" : "katalog-" + toko.id;
+    try {
+      var teks = localStorage.getItem(kunci);
+      if (!teks) return null;
+      return { produk: ubahKeProduk(bacaCSV(teks), toko), catatan: "", terbaru: false, teks: teks };
+    } catch (e) { return null; }
+  }
+
+  return { muat: muat, simpanan: simpanan, cari: cari, normalisasi: normalisasi, daftarToko: daftarToko, tokoUtama: tokoUtama, cariToko: cariToko,
            tokoAktif: tokoAktif, setTokoAktif: setTokoAktif, tokoDariIdProduk: tokoDariIdProduk };
 })();

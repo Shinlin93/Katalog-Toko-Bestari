@@ -71,7 +71,15 @@
     tampilkanToko();
     var katAwal = new URLSearchParams(location.search).get("kategori") || "";
     D.daftarToko().forEach(function (t) {
+      // Daftar dari kunjungan terakhir langsung ditampilkan, lalu diganti daftar terbaru begitu tiba.
+      // Bila isinya sama persis, katalog tidak digambar ulang (tidak ada kedipan).
+      var awal = D.simpanan(t);
+      if (awal && awal.produk.length) {
+        S.semua[t.id] = awal;
+        if (t.id === S.toko) tampilkanToko(katAwal);
+      }
       D.muat(t).then(function (r) {
+        var sama = awal && r.terbaru && r.teks === awal.teks;
         S.semua[t.id] = r;
         // Hanya disamakan bila daftar terbaru berhasil dimuat; salinan lama bisa berisi harga usang.
         if (r.terbaru) {
@@ -79,6 +87,7 @@
           T.gambarLencana();
           if (keluar.length) T.pengumuman("Dikeluarkan dari keranjang karena tidak ada lagi di katalog " + t.nama + ": " + keluar.join(", ") + ".");
         }
+        if (sama) return;
         if (t.id === S.toko) tampilkanToko(katAwal);
         else { T.gambarPilihToko(S.toko, jumlahPerToko()); if (S.keadaan === "ok" && S.kueri) gambar(); }
       });

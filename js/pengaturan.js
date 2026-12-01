@@ -34,6 +34,8 @@ var PENGATURAN = {
   instagram: "bestari.store2",
 
   folderFoto: "foto/",
+  // Foto lebar 400 px untuk kartu katalog (dibuat dengan alat/buat-foto-kecil.py). Halaman produk tetap memakai folderFoto.
+  folderFotoKecil: "foto-kecil/",
   produkPerHalaman: 40,
 
   // Kata yang disarankan saat pencarian tidak menemukan hasil.
