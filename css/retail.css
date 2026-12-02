@@ -27,8 +27,18 @@
 @media (max-width: 699px) {
   /* Di HP keranjang ada di baris menu di bawah kolom cari, jadi tombol keranjang di header disembunyikan.
      Header di atas baris menu supaya kotak saran pencarian tidak tertutup baris menu. */
-  .kepala-retail { z-index: 40; }
-  .kepala-retail #tombol-keranjang { display: none; }
+  .kepala-retail { position: sticky; top: 0; z-index: 40; }
+  .kepala-retail .kepala-isi {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "menu marka aksi" "cari cari cari";
+    gap: var(--s-2);
+    padding-top: var(--s-2);
+    padding-bottom: var(--s-2);
+  }
+  /* Keranjang tetap terlihat di kanan atas sebagai ikon dengan jumlah barang (total ada di dalam laci keranjang). */
+  .kepala-retail #tombol-keranjang { width: 44px; padding: 0; justify-content: center; }
+  .kepala-retail #tombol-keranjang .total-mini { display: none; }
+  .kepala-retail #tombol-keranjang .lencana { left: auto; right: -6px; }
 }
 
 /* ---------- Tata letak dua kolom ---------- */
@@ -153,33 +163,6 @@
 .footer-retail .catatan-bawah { padding: var(--s-2) 0 0; }
 .hak-cipta { margin: var(--s-4) 0 0; padding: var(--s-4) 0 var(--s-5); border-top: 1px solid rgba(255, 255, 255, 0.18); color: var(--bingkai-mute); font-size: var(--t-kecil); letter-spacing: 0.06em; }
 
-/* ---------- Menu HP: baris tetap di bawah kolom cari ---------- */
-.nav-hp { display: none; }
-@media (max-width: 699px) {
-  .nav-hp {
-    position: sticky; top: 0; z-index: 35;
-    display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: var(--s-2);
-    padding: 8px max(16px, env(safe-area-inset-left, 0px));
-    background: var(--card); border-bottom: 1px solid var(--line);
-  }
-  /* Beranda tidak perlu di baris ini; logo di header sudah membawa ke beranda. */
-  .nav-hp > a:first-child { display: none; }
-  .nav-hp a, .nav-hp button {
-    position: relative; display: flex; align-items: center; justify-content: center; gap: var(--s-2);
-    min-height: 44px; padding: 0 var(--s-2); border: 1.5px solid var(--garis-kartu); border-radius: var(--r-kontrol);
-    background: var(--card); color: var(--ink); font-size: var(--t-pelan); font-weight: 700; text-decoration: none; white-space: nowrap;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .nav-hp button[data-aksi="buka-laci"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
-  .nav-hp svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .nav-hp .ikon-wa-bawah { fill: var(--wa-teks); stroke: none; }
-  .lencana-bawah {
-    position: absolute; top: -7px; right: -5px; min-width: 20px; height: 20px; padding: 0 var(--s-1);
-    display: grid; place-items: center; background: var(--aksen); color: var(--aksen-ink);
-    border: 2px solid var(--card); border-radius: var(--r-pil); font-size: var(--t-kecil);
-  }
-  #katalog { scroll-margin-top: 72px; }
-}
 
 /* ---------- Pemberitahuan singkat ---------- */
 .toast {
@@ -228,24 +211,6 @@
   .detail-isi:has(.jumlah-beli) .detail-aksi .tombol-wa-produk { grid-column: 1 / -1; }
 }
 
-/* Baris menu HP bergaya polos seperti EnvioStore (atas permintaan pemilik toko):
-   tombol kotak bersudut tipis, warna rata tanpa bayangan, keranjang berwarna gelap. */
-@media (max-width: 699px) {
-  .nav-hp { gap: var(--s-2); padding-top: var(--s-2); padding-bottom: var(--s-2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nav-hp a, .nav-hp button {
-    border-radius: var(--r-kontrol);
-    border: 1px solid var(--abu-garis);
-    background: var(--abu);
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .nav-hp button[data-aksi="buka-laci"] { background: var(--gelap); border-color: var(--gelap); color: #FFFFFF; }
-  .nav-hp svg { width: 18px; height: 18px; }
-  .nav-hp .ikon-wa-bawah { fill: var(--wa); }
-  .nav-hp a:active, .nav-hp button:active { background: var(--abu-garis); }
-  .nav-hp button[data-aksi="buka-laci"]:active { background: var(--gelap-hover); }
-  .lencana-bawah { top: -6px; right: -4px; border-radius: var(--r-kontrol); border-color: #FFFFFF; }
-}
 
 /* Tombol keranjang di header (tablet dan desktop) disamakan dengan baris menu HP:
    gelap, kotak bersudut tipis, polos tanpa bayangan, seperti tombol keranjang EnvioStore. */
@@ -259,3 +224,26 @@
 @media (hover: hover) { .kepala-retail #tombol-keranjang:hover { background: var(--gelap-hover); border-color: var(--gelap-hover); } }
 .kepala-retail #tombol-keranjang:active { background: var(--gelap-hover); }
 .kepala-retail #tombol-keranjang .lencana { border-radius: var(--r-kontrol); border-color: #FFFFFF; }
+
+/* ---------- Menu HP: tombol garis tiga di kiri atas, laci menu dari kiri ---------- */
+.tombol-menu { display: none; }
+@media (max-width: 699px) {
+  .tombol-menu {
+    grid-area: menu; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px;
+    background: transparent; border: 0; border-radius: var(--r-kontrol); color: var(--ink); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tombol-menu:active { background: var(--abu); }
+  .tombol-menu svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+}
+.laci.laci-menu { inset: 0 auto 0 0; width: min(320px, 86vw); height: 100%; max-height: none; border-radius: 0 var(--r-kartu) var(--r-kartu) 0; }
+.laci-menu .laci-isi { height: 100%; max-height: none; }
+.menu-daftar { display: grid; padding: var(--s-2) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+.menu-daftar a, .menu-daftar button {
+  display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: 0 var(--s-1);
+  background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink);
+  font: inherit; font-size: var(--t-isi); font-weight: 600; text-align: left; text-decoration: none; cursor: pointer;
+}
+.menu-daftar a:active, .menu-daftar button:active { background: var(--abu); }
+.menu-daftar svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--primary-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.menu-daftar [aria-current="page"] { color: var(--primary-text); }

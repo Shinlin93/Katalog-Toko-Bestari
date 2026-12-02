@@ -316,8 +316,6 @@ var KatalogTampilan = (function () {
     $("lencana").textContent = n;
     $("lencana").hidden = !n;
     $("total-mini").textContent = n + " barang · " + total;
-    if ($("lencana-bawah")) { $("lencana-bawah").textContent = n; $("lencana-bawah").hidden = !n; }
-    if ($("total-hp")) $("total-hp").textContent = n ? total : "Keranjang";
     $("tombol-keranjang").setAttribute("aria-label", "Buka keranjang, " + n + " barang, total " + total);
   }
 
