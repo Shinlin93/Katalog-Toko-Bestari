@@ -24,10 +24,8 @@ var PENGATURAN = {
   toko: [
     { id: "gedangan", nama: "Toko Gedangan", alamat: "Jl. Wirabumi No. 97, Gedangan, Sidoarjo",
       sheetUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTIaFMLVXEA2sKENSW79x0tmdpKx8VtiieeaWeAwAipPTmCOeclfSbyjrhwyoqs0C3jaanlj45MBgNN/pub?gid=791871072&single=true&output=csv" },
-    // CONTOH: belum ada spreadsheet Toko Sarirogo, jadi sementara memakai file contoh di folder data/.
-    // Ganti dengan link CSV tab Toko Sarirogo setelah tab-nya dibuat dan diterbitkan.
     { id: "citra", nama: "Toko Sarirogo", alamat: "Ruko Citra City R-19, Sarirogo, Sidoarjo",
-      sheetUrl: "data/contoh-citra.csv", contoh: true }
+      sheetUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTIaFMLVXEA2sKENSW79x0tmdpKx8VtiieeaWeAwAipPTmCOeclfSbyjrhwyoqs0C3jaanlj45MBgNN/pub?gid=1001&single=true&output=csv" }
   ],
   // Alamat utama, dipakai bila daftar toko di atas kosong.
   alamat: "Jl. Wirabumi No. 97, Gedangan, Sidoarjo",
